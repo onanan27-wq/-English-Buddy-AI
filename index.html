@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Buddy AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{background:#17243a;padding:22px;text-align:center}
+header h1{color:#55d6be;margin:5px}
+nav{display:flex;gap:7px;padding:10px;overflow:auto}
+nav button{flex:1;min-width:95px}
+button{background:#16a995;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer;font-size:15px}
+main{padding:15px;max-width:650px;margin:auto}
+.card{background:#1c2b42;padding:18px;border-radius:15px;margin:14px 0}
+h2{color:#55d6be}
+p{line-height:1.7}
+input,textarea{width:100%;padding:13px;border-radius:9px;border:0;margin:9px 0;font-size:16px}
+.answer{background:#263b56;padding:13px;border-radius:10px;margin:10px 0}
+.small{color:#b8c9dc;font-size:13px}
+button:active{opacity:.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 English Buddy AI</h1>
+<p>เพื่อนช่วยฝึกภาษาอังกฤษของคุณ</p>
+</header>
+
+<nav>
+<button onclick="show('home')">หน้าหลัก</button>
+<button onclick="show('talk')">ฝึกพูด</button>
+<button onclick="show('interview')">สัมภาษณ์งาน</button>
+<button onclick="show('words')">คำศัพท์</button>
+</nav>
+
+<main>
+<section id="home">
+<div class="card">
+<h2>👋 Welcome!</h2>
+<p>ยินดีต้อนรับสู่ English Buddy AI</p>
+<p>มาฝึกภาษาอังกฤษไปด้วยกันทุกวัน</p>
+<button onclick="show('talk')">เริ่มฝึกพูด</button>
+<button onclick="show('interview')">ฝึกสัมภาษณ์งาน</button>
+</div>
+<div class="card">
+<h2>📚 สิ่งที่คุณสามารถฝึกได้</h2>
+<p>🗣️ ฝึกพูดภาษาอังกฤษ</p>
+<p>💼 ฝึกสัมภาษณ์งาน</p>
+<p>🔊 ฟังการออกเสียง</p>
+<p>📖 เรียนรู้คำศัพท์</p>
+</div>
+</section>
+
+<section id="talk" class="hidden">
+<div class="card">
+<h2>🗣️ ฝึกพูดภาษาอังกฤษ</h2>
+<p>ลองพูดประโยคภาษาอังกฤษ แล้วกดปุ่มไมโครโฟน</p>
+<button onclick="listen()">🎤 เริ่มพูด</button>
+<div id="speech" class="answer">ข้อความที่คุณพูดจะแสดงที่นี่</div>
+<button onclick="speakText()">🔊 ฟังเสียงภาษาอังกฤษ</button>
+<p class="small">ต้องอนุญาตให้เว็บไซต์ใช้ไมโครโฟนก่อน</p>
+</div>
+<div class="card">
+<h2>💬 ฝึกตอบคำถาม</h2>
+<p id="question">How are you today?</p>
+<input id="reply" placeholder="พิมพ์คำตอบภาษาอังกฤษ">
+<button onclick="checkReply()">ส่งคำตอบ</button>
+<div id="feedback" class="answer"></div>
+</div>
+</section>
+
+<section id="interview" class="hidden">
+<div class="card">
+<h2>💼 ฝึกสัมภาษณ์งาน</h2>
+<p>เตรียมตัวสัมภาษณ์งาน บริษัท Eoptolink Technology (Thailand)</p>
+<p id="interviewQuestion">1. Tell me about yourself.</p>
+<textarea id="interviewAnswer" rows="4" placeholder="พิมพ์คำตอบภาษาอังกฤษของคุณ"></textarea>
+<button onclick="checkInterview()">ตรวจคำตอบ</button>
+<button onclick="nextQuestion()">คำถามถัดไป ➜</button>
+<div id="interviewFeedback" class="answer"></div>
+<button onclick="speakInterview()">🔊 ฟังคำถาม</button>
+</div>
+</section>
+
+<section id="words" class="hidden">
+<div class="card">
+<h2>📖 คำศัพท์ภาษาอังกฤษ</h2>
+<div class="answer">
+<strong>Experience</strong> = ประสบการณ์
+<button onclick="say('Experience')">🔊</button>
+</div>
+<div class="answer">
+<strong>Responsibility</strong> = ความรับผิดชอบ
+<button onclick="say('Responsibility')">🔊</button>
+</div>
+<div class="answer">
+<strong>Teamwork</strong> = การทำงานเป็นทีม
+<button onclick="say('Teamwork')">🔊</button>
+</div>
+<div class="answer">
+<strong>Communication</strong> = การสื่อสาร
+<button onclick="say('Communication')">🔊</button>
+</div>
+<div class="answer">
+<strong>Hardworking</strong> = ขยันทำงาน
+<button onclick="say('Hardworking')">🔊</button>
+</div>
+<div class="answer">
+<strong>Graduate</strong> = ผู้สำเร็จการศึกษา
+<button onclick="say('Graduate')">🔊</button>
+</div>
+</div>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function say(text){
+let msg=new SpeechSynthesisUtterance(text);
+msg.lang='en-US';
+msg.rate=.85;
+speechSynthesis.speak(msg);
+}
+function speakText(){
+let text=document.getElementById('speech').innerText;
+if(text && text!=='ข้อความที่คุณพูดจะแสดงที่นี่') say(text);
+}
+function listen(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){
+alert('เบราว์เซอร์นี้ไม่รองรับการรู้จำเสียง กรุณาลองใช้ Google Chrome');
+return;
+}
+let rec=new SpeechRecognition();
+rec.lang='en-US';
+rec.onresult=e=>{
+document.getElementById('speech').innerText=e.results[0][0].transcript;
+};
+rec.onerror=()=>alert('ไม่สามารถรับเสียงได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟน');
+rec.start();
+}
+function checkReply(){
+let a=document.getElementById('reply').value.trim();
+let f=document.getElementById('feedback');
+if(!a){f.innerText='กรุณาพิมพ์คำตอบก่อนครับ';return;}
+f.innerText='Good job! คุณได้ฝึกเขียนประโยคแล้ว ลองอ่านออกเสียงและตรวจสอบไวยากรณ์อีกครั้งนะครับ';
+say('Good job! Keep practicing!');
+}
+const questions=[
+'1. Tell me about yourself.',
+'2. Why do you want to work here?',
+'3. What are your strengths?',
+'4. What are your weaknesses?',
+'5. Are you good at teamwork?',
+'6. Why should we hire you?',
+'7. What are your career goals?',
+'8. Do you have any questions for us?'
+];
+let current=0;
+function nextQuestion(){
+current=(current+1)%questions.length;
+document.getElementById('interviewQuestion').innerText=questions[current];
+document.getElementById('interviewAnswer').value='';
+document.getElementById('interviewFeedback').innerText='';
+}
+function checkInterview(){
+let a=document.getElementById('interviewAnswer').value.trim();
+let f=document.getElementById('interviewFeedback');
+if(!a){f.innerText='กรุณาพิมพ์คำตอบก่อนครับ';return;}
+f.innerText='บันทึกคำตอบสำหรับฝึกซ้อมแล้วครับ! ลองตอบให้ครบใจความ ใช้ประโยคสั้น ๆ และพูดอย่างมั่นใจนะครับ';
+}
+function speakInterview(){
+say(document.getElementById('interviewQuestion').innerText);
+}
+</script>
+</body>
+</html>
